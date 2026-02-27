@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register - e-Governance</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background: #f5f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container {
+    background: #fff;
+    padding: 45px;
+    border-radius: 12px;
+    width: 500px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-top: 6px solid #2c3e50;
+}
+h1 {
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+.btn {
+    background: #2c3e50;
+    color: #f1c40f;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #f1c40f;
+    cursor: pointer;
+}
+.btn:hover {
+    background: #f1c40f;
+    color: #2c3e50;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Register</h1>
+
+    <form method="POST" action="/register">
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="email" name="email" placeholder="Email" required>
+
+        <input type="password" name="password" placeholder="Password" required>
+
+        <select name="role" required>
+            <option value="">Select Role</option>
+            <option value="citizen">Citizen</option>
+            <option value="clerk">Clerk</option>
+            <option value="supervisor">Supervisor</option>
+        </select>
+
+        <button class="btn" type="submit">Register</button>
+    </form>
+
+    <p style="margin-top:15px;">
+        Already have an account? <a href="/login">Login</a>
+    </p>
+</div>
+</body>
+</html>

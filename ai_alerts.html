@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Fraud Alerts</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #f5f6fa;
+        color: #1e2a38;
+    }
+
+    header {
+        background-color: #2c3e50;
+        color: #f1c40f;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1 { font-size: 1.8em; }
+
+    .container {
+        padding: 40px;
+        max-width: 4000px;
+        margin: auto;
+    }
+
+    h2 { color: #2c3e50; margin-bottom: 25px; }
+
+    .table-card {
+        background-color: #ffffff;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed; /* ensures headers align with cells */
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+        vertical-align: middle; /* aligns progress bar vertically */
+        word-wrap: break-word;
+    }
+
+    th {
+        background-color: #2c3e50;
+        color: #f1c40f;
+        font-weight: 600;
+    }
+
+    tr:hover { background-color: #f9fafc; }
+
+    .high-risk { background-color: #fdecea; }
+
+    /* Progress Bar */
+    .progress-container {
+        background-color: #e0e0e0;
+        border-radius: 10px;
+        height: 18px;
+        width: 100%;
+        overflow: hidden; /* ensures bar stays inside container */
+    }
+
+    .progress-bar {
+        height: 100%;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 11px;
+        line-height: 18px;
+        color: black;
+        white-space: nowrap;
+    }
+
+    .low { background-color: #27ae60; }
+    .medium { background-color: #f39c12; }
+    .high { background-color: #e74c3c; }
+
+    .view-btn {
+        background-color: #2c3e50;
+        color: #f1c40f;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        transition: 0.3s;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    .view-btn:hover {
+        background-color: #f1c40f;
+        color: #2c3e50;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+
+    .back-link:hover { color: #f1c40f; }
+
+    @media (max-width: 700px) {
+        .container { padding: 20px; }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Fraud Monitoring</h1>
+</header>
+
+<div class="container">
+    <h2>Fraud Risk Applications</h2>
+
+    <div class="table-card">
+        {% if alerts %}
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Application ID</th>
+                    <th style="width: 20%;">Name</th>
+                    <th style="width: 35%;">Risk Reason</th>
+                    <th style="width: 10%;">Risk Score</th>
+                    <th style="width: 10%;">Fraud Flag</th>
+                    <th style="width: 10%;">View</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in alerts %}
+                <tr class="{% if app.risk_score >= 75 %}high-risk{% endif %}">
+                    <td>{{ app.application_id }}</td>
+                    <td>{{ app.applicant_name }}</td>
+                    <td>{{ app.fraud_reason }}</td>
+                    <td>
+                        <div class="progress-container">
+                            <div class="progress-bar {{ app.risk_class }}" style="width: {{ app.risk_score }}%;">
+                                {{ app.risk_score }}%
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ app.fraud_flag }}</td>
+                    <td>
+                        <a class="view-btn" href="{{ url_for('view_application_detail', id=app.id) }}">
+                            View Full Application
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>No fraud alerts found.</p>
+        {% endif %}
+    </div>
+
+    <a class="back-link" href="{{ url_for('clerk_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+</div>
+
+</body>
+</html>

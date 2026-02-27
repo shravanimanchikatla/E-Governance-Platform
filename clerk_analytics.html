@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clerk Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Segoe UI, sans-serif;
+        }
+
+        body{
+            background:#1e1e2f;
+            color:#ecf0f1;
+        }
+
+        header{
+            background:#111827;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        header h1{
+            color:#f1c40f;
+        }
+
+        .back-btn{
+            background:#f1c40f;
+            color:#111827;
+            padding:8px 16px;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .container{
+            padding:40px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+            gap:25px;
+            margin-bottom:40px;
+        }
+
+        .card{
+            background:#2c2f48;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 6px 20px rgba(0,0,0,0.3);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-6px);
+        }
+
+        .card h3{
+            color:#9ca3af;
+            margin-bottom:10px;
+        }
+
+        .card p{
+            font-size:26px;
+            font-weight:bold;
+        }
+
+        .risk-low { color:#2ecc71; }
+        .risk-medium { color:#f39c12; }
+        .risk-high { color:#e74c3c; }
+
+        .charts{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:40px;
+        }
+
+        canvas{
+            background:#2c2f48;
+            padding:20px;
+            border-radius:12px;
+        }
+
+        @media(max-width:900px){
+            .charts{
+                grid-template-columns:1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Analytics - {{ clerk.name }}</h1>
+    <a href="{{ url_for('clerk_list') }}" class="back-btn">Back</a>
+</header>
+
+<div class="container">
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Verified</h3>
+            <p>{{ total_verified }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Fraud Cases</h3>
+            <p>{{ fraud_cases }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Performance Score</h3>
+            <p>{{ performance_score }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Risk Level</h3>
+            {% set risk_percent = 0 %}
+            {% if total_verified > 0 %}
+                {% set risk_percent = (fraud_cases / total_verified) * 100 %}
+            {% endif %}
+
+            {% if risk_percent < 20 %}
+                <p class="risk-low">LOW</p>
+            {% elif risk_percent < 50 %}
+                <p class="risk-medium">MEDIUM</p>
+            {% else %}
+                <p class="risk-high">HIGH</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="charts">
+        <canvas id="statusChart"></canvas>
+        <canvas id="monthlyChart"></canvas>
+    </div>
+
+</div>
+
+<script id="statusData" type="application/json">
+    {{ status_data | tojson }}
+</script>
+
+<script id="monthlyData" type="application/json">
+    {{ monthly_trend | tojson }}
+</script>
+
+<script>
+    const statusRaw = JSON.parse(document.getElementById("statusData").textContent);
+    const monthlyRaw = JSON.parse(document.getElementById("monthlyData").textContent);
+
+    const statusLabels = statusRaw.map(item => item.status);
+    const statusCounts = statusRaw.map(item => item.count);
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'bar',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                label: 'Applications',
+                data: statusCounts,
+                backgroundColor: '#f1c40f'
+            }]
+        },
+        options: {
+            plugins:{legend:{display:false}},
+            scales:{y:{beginAtZero:true}}
+        }
+    });
+
+    const months = monthlyRaw.map(item => item.month);
+    const monthTotals = monthlyRaw.map(item => item.total);
+
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Monthly Applications',
+                data: monthTotals,
+                borderColor: '#2ecc71',
+                backgroundColor: 'rgba(46,204,113,0.2)',
+                fill:true,
+                tension:0.3
+            }]
+        },
+        options:{
+            plugins:{legend:{display:false}},
+            scales:{y:{beginAtZero:true}}
+        }
+    });
+</script>
+
+</body>
+</html>

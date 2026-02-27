@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Process Applications</title>
+    <style>
+        body{font-family:Segoe UI;background:#f5f6fa;padding:30px;}
+        table{width:100%;border-collapse:collapse;background:#fff;}
+        th,td{padding:12px;border:1px solid #ddd;text-align:center;}
+        th{background:#2c3e50;color:#f1c40f;}
+        .approve{background:green;color:white;padding:6px 12px;text-decoration:none;}
+        .reject{background:red;color:white;padding:6px 12px;text-decoration:none;}
+    </style>
+</head>
+<body>
+
+<h2>Pending Applications</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Income</th>
+    <th>Risk</th>
+    <th>Action</th>
+</tr>
+
+{% for app in applications %}
+<tr>
+    <td>{{ app.application_id }}</td>
+    <td>{{ app.applicant_name }}</td>
+    <td>{{ app.income }}</td>
+    <td>{{ app.risk_score }}</td>
+    <td>
+        <a class="approve" href="{{ url_for('update_application_status', id=app.id, action='approve') }}">Approve</a>
+        <a class="reject" href="{{ url_for('update_application_status', id=app.id, action='reject') }}">Reject</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Applications</title>
+    <style>
+        body{
+            font-family:Segoe UI;
+            background:#f5f6fa;
+            padding:30px;
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#fff;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td{
+            padding:12px;
+            border:1px solid #ddd;
+            text-align:center;
+            font-size:14px;
+        }
+
+        th{
+            background:#2c3e50;
+            color:#f1c40f;
+        }
+
+        tr:hover{
+            background:#f9f9f9;
+        }
+
+        .status-pending{
+            color:orange;
+            font-weight:600;
+        }
+
+        .status-approved{
+            color:green;
+            font-weight:600;
+        }
+
+        .status-rejected{
+            color:red;
+            font-weight:600;
+        }
+
+        .back-btn{
+            margin-bottom:20px;
+            display:inline-block;
+            background:#2c3e50;
+            color:#f1c40f;
+            padding:8px 15px;
+            text-decoration:none;
+            border-radius:6px;
+        }
+
+    </style>
+</head>
+<body>
+
+<a href="{{ url_for('clerk_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+
+<h2>All NSP Applications</h2>
+
+<table>
+    <tr>
+        <th>Application ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Income</th>
+        <th>Risk Score</th>
+        <th>Fraud Flag</th>
+        <th>Status</th>
+        <th>Submitted</th>
+    </tr>
+
+    {% for app in applications %}
+    <tr>
+        <td>{{ app.application_id }}</td>
+        <td>{{ app.applicant_name }}</td>
+        <td>{{ app.category }}</td>
+        <td>{{ app.income }}</td>
+        <td>{{ app.risk_score }}</td>
+        <td>{{ app.fraud_flag }}</td>
+
+        <td class="
+            {% if app.status == 'Pending Clerk Review' %}
+                status-pending
+            {% elif app.status == 'Approved' %}
+                status-approved
+            {% elif app.status == 'Rejected' %}
+                status-rejected
+            {% endif %}
+        ">
+            {{ app.status }}
+        </td>
+
+        <td>{{ app.submitted_at }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

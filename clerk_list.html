@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clerk Analytics - e-Governance</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            background:#f5f6fa;
+            color:#2c3e50;
+        }
+
+        header{
+            background:#2c3e50;
+            color:#f1c40f;
+            padding:20px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .back-btn{
+            background:#f1c40f;
+            color:#2c3e50;
+            padding:8px 16px;
+            text-decoration:none;
+            border-radius:6px;
+            font-weight:600;
+        }
+
+        .container{
+            padding:40px;
+            max-width:1000px;
+            margin:auto;
+        }
+
+        h2{
+            margin-bottom:25px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td{
+            padding:15px;
+            text-align:left;
+            border-bottom:1px solid #eee;
+        }
+
+        th{
+            background:#2c3e50;
+            color:#f1c40f;
+        }
+
+        tr:hover{
+            background:#f8f9fa;
+        }
+
+        .analytics-btn{
+            background:#2c3e50;
+            color:#f1c40f;
+            border:none;
+            padding:8px 14px;
+            border-radius:6px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .analytics-btn:hover{
+            background:#f1c40f;
+            color:#2c3e50;
+        }
+
+        .empty-message{
+            background:white;
+            padding:20px;
+            border-radius:8px;
+            text-align:center;
+            box-shadow:0 6px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Clerk Analytics</h1>
+    <a href="{{ url_for('supervisor_dashboard') }}" class="back-btn">Back</a>
+</header>
+
+<div class="container">
+    <h2>Active Clerks</h2>
+
+    {% if clerks %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for clerk in clerks %}
+            <tr>
+                <td>{{ clerk.name }}</td>
+                <td>
+                    <button class="analytics-btn"
+                        onclick="window.location.href='{{ url_for('clerk_analytics', clerk_id=clerk.id) }}'">
+                        View Analytics
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-message">
+            No active clerks found.
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

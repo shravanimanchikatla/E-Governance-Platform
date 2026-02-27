@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports - Clerk</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#1e2a38;
+}
+
+/* HEADER */
+header{
+    background:#2c3e50;
+    color:#f1c40f;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.back-btn{
+    background:#f1c40f;
+    color:#2c3e50;
+    padding:8px 18px;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:600;
+}
+
+/* CONTAINER */
+.container{
+    max-width:800px;
+    margin:50px auto;
+    padding:20px;
+}
+
+/* CARD */
+.report-card{
+    background:#ffffff;
+    border-radius:14px;
+    padding:40px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.report-card h2{
+    margin-bottom:30px;
+    color:#2c3e50;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-around;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.stat-box{
+    background:#f8f9fa;
+    padding:20px 30px;
+    border-radius:10px;
+    margin:10px;
+    min-width:180px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+.stat-box h3{
+    color:#1e2a38;
+    margin-bottom:10px;
+}
+
+.stat-box p{
+    font-size:22px;
+    font-weight:bold;
+    color:#f1c40f;
+}
+
+/* BUTTON */
+.dashboard-btn{
+    display:inline-block;
+    background:#1e2a38;
+    color:#f1c40f;
+    padding:10px 22px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.dashboard-btn:hover{
+    background:#f1c40f;
+    color:#1e2a38;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Reports</h1>
+    <a href="{{ url_for('clerk_dashboard') }}" class="back-btn">Back</a>
+</header>
+
+<div class="container">
+
+    <div class="report-card">
+        <h2>Application Reports Overview</h2>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total Applications</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Approved</h3>
+                <p>{{ approved }}</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Rejected</h3>
+                <p>{{ rejected }}</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('clerk_dashboard') }}" class="dashboard-btn">
+            Go to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
